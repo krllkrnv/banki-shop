@@ -3,10 +3,9 @@ const { VueLoaderPlugin } = require('vue-loader')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
-const isProd = process.env.NODE_ENV === 'production' || process.argv.includes('--mode=production') || process.argv.includes('production')
-
 module.exports = (env, argv) => {
-  const production = (argv && argv.mode === 'production') || isProd
+  const production = argv && argv.mode === 'production'
+  const publicPath = production ? './' : '/'
 
   return {
     entry: path.resolve(__dirname, 'src/main.ts'),
@@ -14,7 +13,7 @@ module.exports = (env, argv) => {
       path: path.resolve(__dirname, 'dist'),
       filename: production ? 'js/[name].[contenthash:8].js' : 'js/[name].js',
       assetModuleFilename: 'assets/[name].[hash:8][ext]',
-      publicPath: './',
+      publicPath,
       clean: true,
     },
     resolve: {
@@ -115,7 +114,7 @@ module.exports = (env, argv) => {
     ],
     devServer: {
       static: {
-        directory: path.resolve(__dirname, 'dist'),
+        directory: path.resolve(__dirname, 'public'),
       },
       port: 8080,
       hot: true,
@@ -123,6 +122,9 @@ module.exports = (env, argv) => {
       historyApiFallback: true,
       client: {
         overlay: true,
+      },
+      devMiddleware: {
+        publicPath: '/',
       },
     },
     devtool: production ? 'source-map' : 'eval-cheap-module-source-map',
