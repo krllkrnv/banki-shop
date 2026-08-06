@@ -43,6 +43,10 @@ export default Vue.extend({
   height: $header-height;
   background-color: $color-bg;
   border-bottom: 1px solid $color-border;
+
+  @include respond-to(tablet) {
+    height: auto;
+  }
 }
 
 .inner {
@@ -56,11 +60,16 @@ export default Vue.extend({
   padding-left: 6rem;
 
   @include respond-to(tablet) {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
     gap: 1rem;
     height: auto;
-    min-height: $header-height;
     padding: 1rem 1.5rem;
+  }
+
+  @include respond-to(mobile) {
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
   }
 }
 
@@ -73,11 +82,7 @@ export default Vue.extend({
   @include respond-to(tablet) {
     order: 2;
     width: 100%;
-    gap: 1rem 1.5rem;
-  }
-
-  @include respond-to(mobile) {
-    gap: 0.75rem 1rem;
+    gap: 0.75rem 1.25rem;
   }
 }
 
@@ -94,11 +99,6 @@ export default Vue.extend({
   @include respond-to(tablet) {
     order: 1;
     width: 100%;
-    max-width: 26rem;
-    margin-left: auto;
-  }
-
-  @include respond-to(mobile) {
     max-width: none;
   }
 }

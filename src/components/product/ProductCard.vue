@@ -158,7 +158,7 @@ export default Vue.extend({
 
   @include respond-to(mobile) {
     width: 100%;
-    max-width: 17.5rem;
+    max-width: none;
   }
 }
 
@@ -179,6 +179,10 @@ export default Vue.extend({
   background: transparent;
   cursor: pointer;
   overflow: hidden;
+
+  @include respond-to(mobile) {
+    width: 100%;
+  }
 }
 
 .image {
@@ -215,11 +219,21 @@ export default Vue.extend({
   text-align: left;
   color: $color-text;
   cursor: pointer;
+
+  @include respond-to(mobile) {
+    right: 1.5rem;
+    left: 1.5rem;
+    width: auto;
+  }
 }
 
 .titleLine {
   display: block;
   @include text(1.125rem, 400, 1.6875rem);
+
+  @include respond-to(mobile) {
+    @include text(1rem, 400, 1.5rem);
+  }
 }
 
 .footer {
@@ -232,6 +246,10 @@ export default Vue.extend({
   align-items: center;
   justify-content: space-between;
   height: 3rem;
+
+  @include respond-to(mobile-sm) {
+    gap: 0.75rem;
+  }
 }
 
 .footer._withOld {
@@ -264,6 +282,10 @@ export default Vue.extend({
   margin: 0;
   @include text(1rem, 700, 1.5rem);
   color: $color-text;
+
+  @include respond-to(mobile-sm) {
+    @include text(0.875rem, 700, 1.3125rem);
+  }
 }
 
 .buy {
@@ -290,6 +312,10 @@ export default Vue.extend({
   &:disabled {
     cursor: default;
   }
+
+  @include respond-to(mobile-sm) {
+    width: 6.75rem;
+  }
 }
 
 .buy._processing {
@@ -297,6 +323,10 @@ export default Vue.extend({
   min-width: 7.375rem;
   padding: 0 0.75rem;
   background-color: $color-button-disabled;
+
+  @include respond-to(mobile-sm) {
+    min-width: 6.75rem;
+  }
 }
 
 .buy._inCart {

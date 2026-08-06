@@ -63,9 +63,12 @@ export default Vue.extend({
 
   @include respond-to(tablet) {
     justify-content: center;
+    gap: 1.5rem;
   }
 
   @include respond-to(mobile) {
+    flex-direction: column;
+    align-items: stretch;
     gap: 1.25rem;
   }
 }

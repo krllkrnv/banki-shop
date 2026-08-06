@@ -118,6 +118,11 @@ export default Vue.extend({
   justify-content: center;
   padding: 1.5rem;
   background-color: rgba(52, 48, 48, 0.55);
+
+  @include respond-to(mobile) {
+    padding: 1rem;
+    align-items: flex-start;
+  }
 }
 
 .dialog {
@@ -128,6 +133,10 @@ export default Vue.extend({
   overflow: auto;
   background-color: $color-white;
   border: 1px solid $color-border;
+
+  @include respond-to(mobile) {
+    max-height: calc(100vh - 2rem);
+  }
 }
 
 .close {
@@ -155,6 +164,10 @@ export default Vue.extend({
 
 .content {
   padding: 1.5rem;
+
+  @include respond-to(mobile) {
+    padding: 1.25rem 1rem;
+  }
 }
 
 .title {

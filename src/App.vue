@@ -142,9 +142,17 @@ export default Vue.extend({
   margin: 0 auto;
   padding: 2.8125rem 0 3rem;
 
-  @include respond-to(tablet) {
+  @media (max-width: $layout-max) {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
+  }
+
+  @include respond-to(tablet) {
+    padding: 2rem 1.5rem 2.5rem;
+  }
+
+  @include respond-to(mobile) {
+    padding: 1.5rem 1rem 2rem;
   }
 }
 
@@ -153,8 +161,12 @@ export default Vue.extend({
   @include text(1.5rem, 700, 2.25rem);
   color: $color-text;
 
+  @include respond-to(tablet) {
+    margin-bottom: 1.75rem;
+  }
+
   @include respond-to(mobile) {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     @include text(1.25rem, 700, 1.875rem);
   }
 }

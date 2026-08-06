@@ -71,6 +71,10 @@ export default Vue.extend({
 .TheFooter {
   height: $footer-height;
   background-color: $color-bg-footer;
+
+  @include respond-to(tablet) {
+    height: auto;
+  }
 }
 
 .inner {
@@ -86,10 +90,14 @@ export default Vue.extend({
   @include respond-to(tablet) {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    justify-content: flex-start;
+    gap: 0;
     height: auto;
-    min-height: $footer-height;
     padding: 1.5rem;
+  }
+
+  @include respond-to(mobile) {
+    padding: 1.25rem 1rem 1.5rem;
   }
 }
 
@@ -100,11 +108,16 @@ export default Vue.extend({
   gap: 3rem;
 
   @include respond-to(tablet) {
-    gap: 1rem 1.5rem;
+    width: 100%;
+    row-gap: 0.75rem;
+    column-gap: 1.25rem;
+    margin: 0;
+    padding: 0 0 1.5rem;
   }
 
   @include respond-to(mobile) {
-    gap: 0.75rem 1rem;
+    column-gap: 1rem;
+    padding-bottom: 1.25rem;
   }
 }
 
@@ -119,10 +132,13 @@ export default Vue.extend({
   align-items: center;
   gap: 3.1875rem;
 
-  @include respond-to(mobile) {
+  @include respond-to(tablet) {
     flex-direction: column;
     align-items: flex-start;
+    width: 100%;
     gap: 0.75rem;
+    margin: 0;
+    padding: 0;
   }
 }
 
@@ -134,8 +150,10 @@ export default Vue.extend({
   color: $color-text-footer;
   white-space: nowrap;
 
-  @include respond-to(mobile-sm) {
+  @include respond-to(tablet) {
+    align-items: flex-start;
     white-space: normal;
+    max-width: 100%;
   }
 }
 
@@ -143,5 +161,9 @@ export default Vue.extend({
   flex-shrink: 0;
   width: 1rem;
   height: 1rem;
+
+  @include respond-to(tablet) {
+    margin-top: 0.125rem;
+  }
 }
 </style>
