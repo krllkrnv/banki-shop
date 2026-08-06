@@ -42,4 +42,4 @@ npm run lint
 
 ## Демо
 
-<!-- После публикации указать ссылку на GitHub Pages -->
+https://krllkrnv.github.io/banki-shop/
