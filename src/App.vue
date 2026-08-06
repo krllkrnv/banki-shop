@@ -2,18 +2,36 @@
   <div :class="$style.App">
     <TheHeader>
       <template #search>
-        <div :class="$style.searchStub" aria-hidden="true" />
+        <UiSearch
+          v-model="query"
+          @search="handleSearch"
+        />
       </template>
     </TheHeader>
+
     <main :class="$style.main">
       <h1 :class="$style.title">Картины эпохи Возрождения</h1>
       <ProductList
-        :products="products"
+        :products="filteredProducts"
         :cart="cart"
-        :processing-id="null"
+        :processing-id="processingId"
+        @open="handleOpen"
+        @buy="handleBuy"
       />
+      <p
+        v-if="filteredProducts.length === 0"
+        :class="$style.empty"
+      >
+        По запросу ничего не найдено
+      </p>
     </main>
+
     <TheFooter />
+
+    <ProductModal
+      :product="selectedProduct"
+      @close="handleClose"
+    />
   </div>
 </template>
 
@@ -22,8 +40,13 @@ import Vue from 'vue'
 import TheHeader from '@/components/common/TheHeader.vue'
 import TheFooter from '@/components/common/TheFooter.vue'
 import ProductList from '@/components/product/ProductList.vue'
+import ProductModal from '@/components/modals/ProductModal.vue'
+import UiSearch from '@/components/ui/UiSearch.vue'
 import { products } from '@/data/products'
-import { CartMap } from '@/types/product'
+import { CartMap, Product } from '@/types/product'
+import { loadCart, saveCart } from '@/utils/cartStorage'
+
+const BUY_PROCESSING_MS = 2000
 
 function buildDefaultCart(): CartMap {
   return products.reduce<CartMap>((acc, product) => {
@@ -40,12 +63,66 @@ export default Vue.extend({
     TheHeader,
     TheFooter,
     ProductList,
+    ProductModal,
+    UiSearch,
   },
   data() {
     return {
       products,
-      cart: buildDefaultCart(),
+      query: '',
+      cart: buildDefaultCart() as CartMap,
+      processingId: null as string | null,
+      selectedProduct: null as Product | null,
+      buyTimerId: null as number | null,
     }
+  },
+  computed: {
+    filteredProducts(): Product[] {
+      const normalizedQuery = this.query.trim().toLowerCase()
+      if (!normalizedQuery) {
+        return this.products
+      }
+      return this.products.filter((product) =>
+        product.name.toLowerCase().includes(normalizedQuery)
+      )
+    },
+  },
+  created(): void {
+    this.cart = loadCart(buildDefaultCart())
+  },
+  beforeDestroy(): void {
+    this.clearBuyTimer()
+  },
+  methods: {
+    handleSearch(value: string): void {
+      this.query = value
+    },
+    handleOpen(product: Product): void {
+      this.selectedProduct = product
+    },
+    handleClose(): void {
+      this.selectedProduct = null
+    },
+    handleBuy(product: Product): void {
+      if (this.processingId || this.cart[product.id] || product.sold) {
+        return
+      }
+
+      this.processingId = product.id
+      this.clearBuyTimer()
+      this.buyTimerId = window.setTimeout(() => {
+        this.$set(this.cart, product.id, true)
+        saveCart(this.cart)
+        this.processingId = null
+        this.buyTimerId = null
+      }, BUY_PROCESSING_MS)
+    },
+    clearBuyTimer(): void {
+      if (this.buyTimerId !== null) {
+        window.clearTimeout(this.buyTimerId)
+        this.buyTimerId = null
+      }
+    },
   },
 })
 </script>
@@ -63,19 +140,23 @@ export default Vue.extend({
   width: 100%;
   max-width: $layout-max;
   margin: 0 auto;
-  padding: 2.8125rem 0 3rem;
+  padding: 2.8125rem 1.5rem 3rem;
 }
 
 .title {
   margin: 0 0 2.4375rem;
   @include text(1.5rem, 700, 2.25rem);
   color: $color-text;
+
+  @include respond-to(mobile) {
+    margin-bottom: 1.5rem;
+    @include text(1.25rem, 700, 1.875rem);
+  }
 }
 
-.searchStub {
-  width: 100%;
-  height: 3rem;
-  border: 1px solid $color-border;
-  background-color: $color-bg;
+.empty {
+  margin: 2rem 0 0;
+  @include text(0.875rem, 400, 1.3125rem);
+  color: $color-text-muted;
 }
 </style>
