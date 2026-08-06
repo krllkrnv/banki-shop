@@ -50,26 +50,25 @@ export default Vue.extend({
 }
 
 .inner {
+  @include layout-shell(true);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  max-width: $layout-max;
   height: 100%;
-  margin: 0 auto;
-  padding-left: 6rem;
 
   @include respond-to(tablet) {
     flex-direction: column;
     align-items: stretch;
     gap: 1rem;
     height: auto;
-    padding: 1rem 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
   }
 
   @include respond-to(mobile) {
     gap: 0.875rem;
-    padding: 0.875rem 1rem;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
   }
 }
 

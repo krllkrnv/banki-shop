@@ -24,3 +24,24 @@
   font-weight: $weight;
   line-height: $line;
 }
+
+@mixin layout-shell($menu-offset: false) {
+  width: 100%;
+  max-width: $layout-max;
+  margin-left: auto;
+  margin-right: auto;
+
+  @if $menu-offset {
+    padding-left: $layout-offset;
+  }
+
+  @media (max-width: $layout-max) {
+    padding-left: $layout-gutter;
+    padding-right: $layout-gutter;
+  }
+
+  @include respond-to(mobile) {
+    padding-left: $layout-gutter-sm;
+    padding-right: $layout-gutter-sm;
+  }
+}

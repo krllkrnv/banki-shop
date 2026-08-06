@@ -78,26 +78,25 @@ export default Vue.extend({
 }
 
 .inner {
+  @include layout-shell(true);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  max-width: $layout-max;
   height: 100%;
-  margin: 0 auto;
-  padding-left: 6rem;
 
   @include respond-to(tablet) {
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
-    gap: 0;
+    gap: 1.5rem;
     height: auto;
-    padding: 1.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
   }
 
   @include respond-to(mobile) {
-    padding: 1.25rem 1rem 1.5rem;
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
   }
 }
 
@@ -109,15 +108,7 @@ export default Vue.extend({
 
   @include respond-to(tablet) {
     width: 100%;
-    row-gap: 0.75rem;
-    column-gap: 1.25rem;
-    margin: 0;
-    padding: 0 0 1.5rem;
-  }
-
-  @include respond-to(mobile) {
-    column-gap: 1rem;
-    padding-bottom: 1.25rem;
+    gap: 0.75rem 1.25rem;
   }
 }
 
@@ -137,8 +128,6 @@ export default Vue.extend({
     align-items: flex-start;
     width: 100%;
     gap: 0.75rem;
-    margin: 0;
-    padding: 0;
   }
 }
 
@@ -151,7 +140,6 @@ export default Vue.extend({
   white-space: nowrap;
 
   @include respond-to(tablet) {
-    align-items: flex-start;
     white-space: normal;
     max-width: 100%;
   }
@@ -161,9 +149,5 @@ export default Vue.extend({
   flex-shrink: 0;
   width: 1rem;
   height: 1rem;
-
-  @include respond-to(tablet) {
-    margin-top: 0.125rem;
-  }
 }
 </style>

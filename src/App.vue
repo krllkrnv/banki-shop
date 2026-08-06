@@ -136,23 +136,19 @@ export default Vue.extend({
 }
 
 .main {
+  @include layout-shell;
   flex: 1;
-  width: 100%;
-  max-width: $layout-max;
-  margin: 0 auto;
-  padding: 2.8125rem 0 3rem;
-
-  @media (max-width: $layout-max) {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
+  padding-top: 2.8125rem;
+  padding-bottom: 3rem;
 
   @include respond-to(tablet) {
-    padding: 2rem 1.5rem 2.5rem;
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
   }
 
   @include respond-to(mobile) {
-    padding: 1.5rem 1rem 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
   }
 }
 
@@ -160,10 +156,6 @@ export default Vue.extend({
   margin: 0 0 2.4375rem;
   @include text(1.5rem, 700, 2.25rem);
   color: $color-text;
-
-  @include respond-to(tablet) {
-    margin-bottom: 1.75rem;
-  }
 
   @include respond-to(mobile) {
     margin-bottom: 1.25rem;
