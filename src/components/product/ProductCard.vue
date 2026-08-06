@@ -137,6 +137,13 @@ export default Vue.extend({
   height: 20.5rem;
   background-color: $color-white;
   border: 1px solid $color-border;
+
+  @include respond-to(mobile) {
+    width: 100%;
+    max-width: 22.5rem;
+    height: auto;
+    min-height: 20.5rem;
+  }
 }
 
 ._sold {

@@ -54,5 +54,13 @@ export default Vue.extend({
   display: flex;
   flex-wrap: wrap;
   gap: $card-gap;
+
+  @include respond-to(tablet) {
+    justify-content: center;
+  }
+
+  @include respond-to(mobile) {
+    gap: 1.25rem;
+  }
 }
 </style>

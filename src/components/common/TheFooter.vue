@@ -59,7 +59,7 @@ export default Vue.extend({
 
 <style lang="scss" module>
 .TheFooter {
-  height: $footer-height;
+  min-height: $footer-height;
   background-color: $color-bg-footer;
 }
 
@@ -67,16 +67,32 @@ export default Vue.extend({
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
   width: 100%;
   max-width: $layout-max;
-  height: 100%;
+  min-height: $footer-height;
   margin: 0 auto;
+  padding: 1.5rem;
+
+  @include respond-to(tablet) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 3rem;
+
+  @include respond-to(tablet) {
+    gap: 1rem 1.5rem;
+  }
+
+  @include respond-to(mobile) {
+    gap: 0.75rem 1rem;
+  }
 }
 
 .navLink {
@@ -88,7 +104,14 @@ export default Vue.extend({
 .contacts {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 2.625rem;
+
+  @include respond-to(mobile) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
 }
 
 .contactItem {
@@ -98,6 +121,10 @@ export default Vue.extend({
   @include text(0.875rem, 400, 1.3125rem);
   color: $color-text-footer;
   white-space: nowrap;
+
+  @include respond-to(mobile-sm) {
+    white-space: normal;
+  }
 }
 
 .icon {
