@@ -7,7 +7,11 @@
     </TheHeader>
     <main :class="$style.main">
       <h1 :class="$style.title">Картины эпохи Возрождения</h1>
-      <div :class="$style.gridStub" />
+      <ProductList
+        :products="products"
+        :cart="cart"
+        :processing-id="null"
+      />
     </main>
     <TheFooter />
   </div>
@@ -17,12 +21,31 @@
 import Vue from 'vue'
 import TheHeader from '@/components/common/TheHeader.vue'
 import TheFooter from '@/components/common/TheFooter.vue'
+import ProductList from '@/components/product/ProductList.vue'
+import { products } from '@/data/products'
+import { CartMap } from '@/types/product'
+
+function buildDefaultCart(): CartMap {
+  return products.reduce<CartMap>((acc, product) => {
+    if (product.defaultInCart) {
+      acc[product.id] = true
+    }
+    return acc
+  }, {})
+}
 
 export default Vue.extend({
   name: 'App',
   components: {
     TheHeader,
     TheFooter,
+    ProductList,
+  },
+  data() {
+    return {
+      products,
+      cart: buildDefaultCart(),
+    }
   },
 })
 </script>
@@ -54,9 +77,5 @@ export default Vue.extend({
   height: 3rem;
   border: 1px solid $color-border;
   background-color: $color-bg;
-}
-
-.gridStub {
-  min-height: 20.5rem;
 }
 </style>
