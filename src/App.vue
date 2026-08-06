@@ -4,7 +4,7 @@
       <template #search>
         <UiSearch
           v-model="query"
-          @search="handleSearch"
+          @search="onSearch"
         />
       </template>
     </TheHeader>
@@ -15,8 +15,8 @@
         :products="filteredProducts"
         :cart="cart"
         :processing-id="processingId"
-        @open="handleOpen"
-        @buy="handleBuy"
+        @open="onOpen"
+        @buy="onBuy"
       />
       <p
         v-if="filteredProducts.length === 0"
@@ -30,21 +30,21 @@
 
     <ProductModal
       :product="selectedProduct"
-      @close="handleClose"
+      @close="onClose"
     />
   </div>
 </template>
 
 <script lang="ts">
+import { CartMap, getProductName, Product } from '@/types/product'
+import { products } from '@/data/products'
+import { loadCart, saveCart } from '@/utils/cartStorage'
 import Vue from 'vue'
 import TheHeader from '@/components/common/TheHeader.vue'
 import TheFooter from '@/components/common/TheFooter.vue'
-import ProductList from '@/components/product/ProductList.vue'
 import ProductModal from '@/components/modals/ProductModal.vue'
+import ProductList from '@/components/product/ProductList.vue'
 import UiSearch from '@/components/ui/UiSearch.vue'
-import { products } from '@/data/products'
-import { CartMap, Product } from '@/types/product'
-import { loadCart, saveCart } from '@/utils/cartStorage'
 
 const BUY_PROCESSING_MS = 2000
 
@@ -83,7 +83,7 @@ export default Vue.extend({
         return this.products
       }
       return this.products.filter((product) =>
-        product.name.toLowerCase().includes(normalizedQuery)
+        getProductName(product).toLowerCase().includes(normalizedQuery)
       )
     },
   },
@@ -94,16 +94,16 @@ export default Vue.extend({
     this.clearBuyTimer()
   },
   methods: {
-    handleSearch(value: string): void {
+    onSearch(value: string): void {
       this.query = value
     },
-    handleOpen(product: Product): void {
+    onOpen(product: Product): void {
       this.selectedProduct = product
     },
-    handleClose(): void {
+    onClose(): void {
       this.selectedProduct = null
     },
-    handleBuy(product: Product): void {
+    onBuy(product: Product): void {
       if (this.processingId || this.cart[product.id] || product.sold) {
         return
       }
@@ -140,7 +140,12 @@ export default Vue.extend({
   width: 100%;
   max-width: $layout-max;
   margin: 0 auto;
-  padding: 2.8125rem 1.5rem 3rem;
+  padding: 2.8125rem 0 3rem;
+
+  @include respond-to(tablet) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
 
 .title {

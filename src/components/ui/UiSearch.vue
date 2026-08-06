@@ -1,5 +1,8 @@
 <template>
-  <form :class="[$style.UiSearch, { [$style._active]: isFocused }]" @submit.prevent="handleSubmit">
+  <form
+    :class="[$style.UiSearch, { [$style._active]: isFocused }]"
+    @submit.prevent="handleSubmit"
+  >
     <input
       :class="$style.input"
       type="search"
@@ -7,8 +10,8 @@
       :placeholder="placeholder"
       autocomplete="off"
       @input="handleInput"
-      @focus="isFocused = true"
-      @blur="isFocused = false"
+      @focus="handleFocus"
+      @blur="handleBlur"
     />
     <button :class="$style.button" type="submit">
       Найти
@@ -41,6 +44,12 @@ export default Vue.extend({
       const target = event.target as HTMLInputElement
       this.$emit('input', target.value)
     },
+    handleFocus(): void {
+      this.isFocused = true
+    },
+    handleBlur(): void {
+      this.isFocused = false
+    },
     handleSubmit(): void {
       this.$emit('search', this.value)
     },
@@ -53,12 +62,12 @@ export default Vue.extend({
   display: flex;
   width: 100%;
   height: 3rem;
-  border: 1px solid $color-border;
   background-color: $color-bg;
+  box-shadow: inset 0 0 0 1px $color-border;
 }
 
 ._active {
-  border-color: $color-border-active;
+  box-shadow: inset 0 0 0 1px $color-border-active;
 }
 
 .input {

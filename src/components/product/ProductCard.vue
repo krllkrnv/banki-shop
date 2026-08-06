@@ -9,82 +9,88 @@
     >
       <img
         :src="product.image"
-        :alt="product.name"
+        :alt="productFullName"
         :class="$style.image"
         width="280"
-        height="168"
+        height="160"
       />
     </button>
 
-    <div :class="$style.body">
-      <button
-        type="button"
-        :class="$style.title"
-        @click="handleOpen"
-      >
-        {{ product.name }}
-      </button>
+    <div :class="$style.divider" aria-hidden="true"></div>
 
-      <div :class="$style.footer">
-        <template v-if="product.sold">
-          <p :class="$style.soldText">Продана на аукционе</p>
-        </template>
-        <template v-else>
-          <div :class="$style.prices">
-            <span
-              v-if="product.oldPrice !== null"
-              :class="$style.oldPrice"
-            >
-              {{ formatPrice(product.oldPrice) }}
-            </span>
-            <span
-              v-if="product.price !== null"
-              :class="[
-                $style.price,
-                { [$style._withOld]: product.oldPrice !== null },
-              ]"
-            >
-              {{ formatPrice(product.price) }}
-            </span>
-          </div>
-          <button
-            type="button"
-            :class="[
-              $style.buy,
-              {
-                [$style._processing]: buyState === 'processing',
-                [$style._inCart]: buyState === 'inCart',
-              },
-            ]"
-            :disabled="buyState !== 'idle'"
-            @click="handleBuy"
+    <button
+      type="button"
+      :class="$style.title"
+      @click="handleOpen"
+    >
+      <span :class="$style.titleLine">{{ product.title }}</span>
+      <span :class="$style.titleLine">{{ product.artist }}</span>
+    </button>
+
+    <div
+      :class="[
+        $style.footer,
+        {
+          [$style._withOld]: hasOldPrice,
+          [$style._soldFooter]: product.sold,
+        },
+      ]"
+    >
+      <template v-if="product.sold">
+        <p :class="$style.soldText">Продана на аукционе</p>
+      </template>
+      <template v-else>
+        <div :class="$style.prices">
+          <span
+            v-if="oldPriceLabel"
+            :class="$style.oldPrice"
           >
-            <span
-              v-if="buyState === 'processing'"
-              :class="$style.spinner"
-              aria-hidden="true"
-            />
-            <img
-              v-else-if="buyState === 'inCart'"
-              :src="checkIcon"
-              alt=""
-              width="20"
-              height="20"
-              :class="$style.check"
-            />
-            <span>{{ buyLabel }}</span>
-          </button>
-        </template>
-      </div>
+            {{ oldPriceLabel }}
+          </span>
+          <span
+            v-if="priceLabel"
+            :class="$style.price"
+          >
+            {{ priceLabel }}
+          </span>
+        </div>
+        <button
+          type="button"
+          :class="[
+            $style.buy,
+            {
+              [$style._processing]: buyState === 'processing',
+              [$style._inCart]: buyState === 'inCart',
+            },
+          ]"
+          :disabled="buyState !== 'idle'"
+          @click="handleBuy"
+        >
+          <span
+            v-if="buyState === 'processing'"
+            :class="$style.spinner"
+            aria-hidden="true"
+          ></span>
+          <img
+            v-else-if="buyState === 'inCart'"
+            :src="checkIcon"
+            alt=""
+            width="20"
+            height="20"
+            :class="$style.check"
+          />
+          <span>{{ buyLabel }}</span>
+        </button>
+      </template>
     </div>
   </article>
 </template>
 
 <script lang="ts">
-import Vue, { PropType } from 'vue'
+import { BuyButtonState, getProductName, Product } from '@/types/product'
 import { formatPrice } from '@/data/products'
-import { BuyButtonState, Product } from '@/types/product'
-import checkIcon from '@/assets/icons/check.svg'
+import checkIconUrl from '@/assets/icons/check.svg'
+import Vue, { PropType } from 'vue'
 
 export default Vue.extend({
   name: 'ProductCard',
@@ -98,12 +104,23 @@ export default Vue.extend({
       default: 'idle',
     },
   },
-  data() {
-    return {
-      checkIcon,
-    }
-  },
   computed: {
+    productFullName(): string {
+      return getProductName(this.product)
+    },
+    hasOldPrice(): boolean {
+      return this.product.oldPrice !== null
+    },
+    oldPriceLabel(): string {
+      return this.product.oldPrice !== null
+        ? formatPrice(this.product.oldPrice)
+        : ''
+    },
+    priceLabel(): string {
+      return this.product.price !== null
+        ? formatPrice(this.product.price)
+        : ''
+    },
     buyLabel(): string {
       if (this.buyState === 'processing') {
         return 'Обрабатывается'
@@ -113,9 +130,11 @@ export default Vue.extend({
       }
       return 'Купить'
     },
+    checkIcon(): string {
+      return checkIconUrl
+    },
   },
   methods: {
-    formatPrice,
     handleOpen(): void {
       this.$emit('open', this.product)
     },
@@ -131,18 +150,15 @@ export default Vue.extend({
 
 <style lang="scss" module>
 .ProductCard {
-  display: flex;
-  flex-direction: column;
-  width: $card-width;
+  position: relative;
+  width: 17.5rem;
   height: 20.5rem;
-  background-color: $color-white;
-  border: 1px solid $color-border;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px $color-border;
 
   @include respond-to(mobile) {
     width: 100%;
-    max-width: 22.5rem;
-    height: auto;
-    min-height: 20.5rem;
+    max-width: 17.5rem;
   }
 }
 
@@ -151,9 +167,13 @@ export default Vue.extend({
 }
 
 .media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
   display: block;
-  width: 100%;
-  height: 10.5rem;
+  width: 17.5rem;
+  height: 10rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -165,36 +185,61 @@ export default Vue.extend({
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
-.body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  border-top: 1px solid $color-border;
-  padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+.divider {
+  position: absolute;
+  top: 10rem;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 1px;
+  background-color: $color-border;
 }
 
 .title {
-  display: block;
-  width: 100%;
+  position: absolute;
+  top: 11.25rem;
+  left: 1.5rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 13.75rem;
+  height: 3.375rem;
   margin: 0;
   padding: 0;
   border: 0;
   background: transparent;
   text-align: left;
-  @include text(1.125rem, 400, 1.6875rem);
   color: $color-text;
   cursor: pointer;
 }
 
+.titleLine {
+  display: block;
+  @include text(1.125rem, 400, 1.6875rem);
+}
+
 .footer {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 1;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-  min-height: 3rem;
+  height: 3rem;
+}
+
+.footer._withOld {
+  align-items: flex-end;
+}
+
+.footer._soldFooter {
+  justify-content: flex-start;
 }
 
 .prices {
@@ -215,10 +260,6 @@ export default Vue.extend({
   color: $color-text;
 }
 
-.price._withOld {
-  margin-top: 0;
-}
-
 .soldText {
   margin: 0;
   @include text(1rem, 700, 1.5rem);
@@ -231,9 +272,10 @@ export default Vue.extend({
   justify-content: center;
   gap: 0.25rem;
   flex-shrink: 0;
-  min-width: 7.375rem;
+  width: 7.375rem;
   height: 3rem;
-  padding: 0 0.75rem;
+  margin: 0;
+  padding: 0;
   border: 0;
   background-color: $color-button-alt;
   @include text(0.875rem, 700, 1.3125rem);
@@ -251,13 +293,14 @@ export default Vue.extend({
 }
 
 .buy._processing {
+  width: auto;
+  min-width: 7.375rem;
+  padding: 0 0.75rem;
   background-color: $color-button-disabled;
-  min-width: 9.5rem;
 }
 
 .buy._inCart {
   background-color: $color-button-in-cart;
-  min-width: 7.375rem;
 
   @include hover {
     background-color: $color-button-in-cart;

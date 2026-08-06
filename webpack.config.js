@@ -3,6 +3,14 @@ const { VueLoaderPlugin } = require('vue-loader')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
+const sassLoaderOptions = {
+  implementation: require('sass'),
+  additionalData: `
+    @use "@/styles/variables" as *;
+    @use "@/styles/mixins" as *;
+  `,
+}
+
 module.exports = (env, argv) => {
   const production = argv && argv.mode === 'production'
   const publicPath = production ? './' : '/'
@@ -55,12 +63,7 @@ module.exports = (env, argv) => {
                 },
                 {
                   loader: 'sass-loader',
-                  options: {
-                    additionalData: `
-                      @use "@/styles/variables" as *;
-                      @use "@/styles/mixins" as *;
-                    `,
-                  },
+                  options: sassLoaderOptions,
                 },
               ],
             },
@@ -70,12 +73,7 @@ module.exports = (env, argv) => {
                 'css-loader',
                 {
                   loader: 'sass-loader',
-                  options: {
-                    additionalData: `
-                      @use "@/styles/variables" as *;
-                      @use "@/styles/mixins" as *;
-                    `,
-                  },
+                  options: sassLoaderOptions,
                 },
               ],
             },
@@ -112,6 +110,7 @@ module.exports = (env, argv) => {
           ]
         : []),
     ],
+    ignoreWarnings: [/legacy JS API/, /legacy-js-api/, /Deprecation/],
     devServer: {
       static: {
         directory: path.resolve(__dirname, 'public'),
@@ -121,7 +120,10 @@ module.exports = (env, argv) => {
       open: false,
       historyApiFallback: true,
       client: {
-        overlay: true,
+        overlay: {
+          errors: true,
+          warnings: false,
+        },
       },
       devMiddleware: {
         publicPath: '/',

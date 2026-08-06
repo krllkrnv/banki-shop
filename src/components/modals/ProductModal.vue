@@ -4,7 +4,7 @@
     :class="$style.ProductModal"
     role="dialog"
     aria-modal="true"
-    :aria-label="product.name"
+    :aria-label="productFullName"
     @click.self="handleClose"
   >
     <div :class="$style.dialog">
@@ -19,11 +19,11 @@
 
       <ProductGallery
         :images="product.images"
-        :alt="product.name"
+        :alt="productFullName"
       />
 
       <div :class="$style.content">
-        <h2 :class="$style.title">{{ product.name }}</h2>
+        <h2 :class="$style.title">{{ productFullName }}</h2>
         <p :class="$style.description">{{ product.description }}</p>
         <div :class="$style.priceRow">
           <template v-if="product.sold">
@@ -52,10 +52,10 @@
 </template>
 
 <script lang="ts">
+import { getProductName, Product } from '@/types/product'
+import { formatPrice } from '@/data/products'
 import Vue, { PropType } from 'vue'
 import ProductGallery from '@/components/modals/ProductGallery.vue'
-import { formatPrice } from '@/data/products'
-import { Product } from '@/types/product'
 
 export default Vue.extend({
   name: 'ProductModal',
@@ -66,6 +66,11 @@ export default Vue.extend({
     product: {
       type: Object as PropType<Product | null>,
       default: null,
+    },
+  },
+  computed: {
+    productFullName(): string {
+      return this.product ? getProductName(this.product) : ''
     },
   },
   watch: {

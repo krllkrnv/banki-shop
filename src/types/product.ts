@@ -2,7 +2,8 @@ export type BuyButtonState = 'idle' | 'processing' | 'inCart'
 
 export interface Product {
   id: string
-  name: string
+  title: string
+  artist: string
   description: string
   price: number | null
   oldPrice: number | null
@@ -13,3 +14,7 @@ export interface Product {
 }
 
 export type CartMap = Record<string, boolean>
+
+export function getProductName(product: Product): string {
+  return `${product.title} ${product.artist}`
+}

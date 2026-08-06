@@ -5,16 +5,16 @@
       :key="product.id"
       :product="product"
       :buy-state="getBuyState(product)"
-      @open="$emit('open', $event)"
-      @buy="$emit('buy', $event)"
+      @open="onOpen"
+      @buy="onBuy"
     />
   </div>
 </template>
 
 <script lang="ts">
+import { BuyButtonState, CartMap, Product } from '@/types/product'
 import Vue, { PropType } from 'vue'
 import ProductCard from '@/components/product/ProductCard.vue'
-import { BuyButtonState, CartMap, Product } from '@/types/product'
 
 export default Vue.extend({
   name: 'ProductList',
@@ -44,6 +44,12 @@ export default Vue.extend({
         return 'inCart'
       }
       return 'idle'
+    },
+    onOpen(product: Product): void {
+      this.$emit('open', product)
+    },
+    onBuy(product: Product): void {
+      this.$emit('buy', product)
     },
   },
 })

@@ -7,7 +7,7 @@
           :key="item"
           :href="'#'"
           :class="$style.navLink"
-          @click.prevent
+          @click="handleNavClick"
         >
           {{ item }}
         </a>
@@ -39,27 +39,37 @@
 </template>
 
 <script lang="ts">
+import { MENU_ITEMS } from '@/constants/menu'
+import phoneIconUrl from '@/assets/icons/phone.svg'
+import addressIconUrl from '@/assets/icons/address.svg'
 import Vue from 'vue'
-import phoneIcon from '@/assets/icons/phone.svg'
-import addressIcon from '@/assets/icons/address.svg'
-
-const MENU_ITEMS = ['Каталог', 'Доставка', 'Оплата', 'Контакты', 'О компании']
 
 export default Vue.extend({
   name: 'TheFooter',
   data() {
     return {
       menuItems: MENU_ITEMS,
-      phoneIcon,
-      addressIcon,
     }
+  },
+  computed: {
+    phoneIcon(): string {
+      return phoneIconUrl
+    },
+    addressIcon(): string {
+      return addressIconUrl
+    },
+  },
+  methods: {
+    handleNavClick(event: Event): void {
+      event.preventDefault()
+    },
   },
 })
 </script>
 
 <style lang="scss" module>
 .TheFooter {
-  min-height: $footer-height;
+  height: $footer-height;
   background-color: $color-bg-footer;
 }
 
@@ -67,16 +77,19 @@ export default Vue.extend({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
   width: 100%;
   max-width: $layout-max;
-  min-height: $footer-height;
+  height: 100%;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding-left: 6rem;
 
   @include respond-to(tablet) {
     flex-direction: column;
     align-items: flex-start;
+    gap: 1rem;
+    height: auto;
+    min-height: $footer-height;
+    padding: 1.5rem;
   }
 }
 
@@ -104,8 +117,7 @@ export default Vue.extend({
 .contacts {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 2.625rem;
+  gap: 3.1875rem;
 
   @include respond-to(mobile) {
     flex-direction: column;

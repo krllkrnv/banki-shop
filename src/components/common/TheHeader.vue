@@ -7,22 +7,21 @@
           :key="item"
           :href="'#'"
           :class="$style.navLink"
-          @click.prevent
+          @click="handleNavClick"
         >
           {{ item }}
         </a>
       </nav>
       <div :class="$style.searchSlot">
-        <slot name="search" />
+        <slot name="search"></slot>
       </div>
     </div>
   </header>
 </template>
 
 <script lang="ts">
+import { MENU_ITEMS } from '@/constants/menu'
 import Vue from 'vue'
-
-const MENU_ITEMS = ['Каталог', 'Доставка', 'Оплата', 'Контакты', 'О компании']
 
 export default Vue.extend({
   name: 'TheHeader',
@@ -31,12 +30,17 @@ export default Vue.extend({
       menuItems: MENU_ITEMS,
     }
   },
+  methods: {
+    handleNavClick(event: Event): void {
+      event.preventDefault()
+    },
+  },
 })
 </script>
 
 <style lang="scss" module>
 .TheHeader {
-  min-height: $header-height;
+  height: $header-height;
   background-color: $color-bg;
   border-bottom: 1px solid $color-border;
 }
@@ -45,17 +49,18 @@ export default Vue.extend({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
   width: 100%;
   max-width: $layout-max;
-  min-height: $header-height;
+  height: 100%;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding-left: 6rem;
 
   @include respond-to(tablet) {
     flex-wrap: wrap;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    gap: 1rem;
+    height: auto;
+    min-height: $header-height;
+    padding: 1rem 1.5rem;
   }
 }
 
@@ -66,9 +71,9 @@ export default Vue.extend({
   gap: 3rem;
 
   @include respond-to(tablet) {
-    gap: 1rem 1.5rem;
     order: 2;
     width: 100%;
+    gap: 1rem 1.5rem;
   }
 
   @include respond-to(mobile) {

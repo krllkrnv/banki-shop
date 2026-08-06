@@ -11,7 +11,7 @@
         type="button"
         :class="[$style.nav, $style._prev]"
         aria-label="Предыдущее изображение"
-        @click="goPrev"
+        @click="handlePrev"
       >
         ‹
       </button>
@@ -20,7 +20,7 @@
         type="button"
         :class="[$style.nav, $style._next]"
         aria-label="Следующее изображение"
-        @click="goNext"
+        @click="handleNext"
       >
         ›
       </button>
@@ -32,8 +32,8 @@
         type="button"
         :class="[$style.dot, { [$style._active]: index === activeIndex }]"
         :aria-label="`Слайд ${index + 1}`"
-        @click="activeIndex = index"
-      />
+        @click="handleSelectSlide(index)"
+      ></button>
     </div>
   </div>
 </template>
@@ -64,13 +64,16 @@ export default Vue.extend({
     },
   },
   methods: {
-    goPrev(): void {
+    handlePrev(): void {
       const last = this.images.length - 1
       this.activeIndex = this.activeIndex === 0 ? last : this.activeIndex - 1
     },
-    goNext(): void {
+    handleNext(): void {
       const last = this.images.length - 1
       this.activeIndex = this.activeIndex === last ? 0 : this.activeIndex + 1
+    },
+    handleSelectSlide(index: number): void {
+      this.activeIndex = index
     },
   },
 })
