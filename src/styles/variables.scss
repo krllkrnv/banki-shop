@@ -1,0 +1,30 @@
+$font-family: 'Merriweather', Georgia, serif;
+
+$color-bg: #f6f3f3;
+$color-bg-footer: #eceaea;
+$color-text: #343030;
+$color-text-muted: #9f9f9f;
+$color-text-old-price: #a0a0a0;
+$color-text-footer: #555555;
+$color-border: #e1e1e1;
+$color-border-active: #b5b5b5;
+$color-button: #403432;
+$color-button-alt: #382e2b;
+$color-button-hover: #776763;
+$color-button-disabled: #c1b4b1;
+$color-button-in-cart: #5b3a32;
+$color-button-text: #f4f6f9;
+$color-white: #ffffff;
+
+$layout-max: 1216px;
+$header-height: 6rem;
+$footer-height: 6rem;
+$card-width: 17.5rem;
+$card-gap: 2rem;
+
+$breakpoints: (
+  desktop: 1280px,
+  tablet: 1024px,
+  mobile: 640px,
+  mobile-sm: 360px,
+);
